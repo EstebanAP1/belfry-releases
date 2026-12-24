@@ -26,12 +26,18 @@ Microsoft Store, belfry no ve todo lo que corre una sesión) y [`gh`, de GitHub]
 
 ## Instalar
 
-Abre PowerShell, cambia `$HOME` por la carpeta donde están tus repos y pégalo todo:
+1. Descarga [belfry-setup.exe](https://github.com/EstebanAP1/belfry-releases/releases/latest/download/belfry-setup.exe)
+   y ábrelo. Si el navegador lo retiene, elige conservarlo.
+2. Windows dice «Windows protegió su PC», porque belfry no tiene certificado de editor: elige Más
+   información, Ejecutar de todas formas.
+3. Elige Instalar.
+
+Se instala solo para tu usuario. Abre **belfry** desde el menú Inicio.
+
+**Sin ese aviso, desde PowerShell:** ábrelo y pégalo todo:
 
 ```powershell
 & {
-    $repos = "$HOME"   # por ejemplo "C:\codigo"
-
     $ErrorActionPreference = 'Stop'
     $r = Invoke-RestMethod https://api.github.com/repos/EstebanAP1/belfry-releases/releases/latest
     $url = ($r.assets | Where-Object name -like '*.zip').browser_download_url
@@ -40,16 +46,12 @@ Abre PowerShell, cambia `$HOME` por la carpeta donde están tus repos y pégalo 
     $sha = -split [Text.Encoding]::ASCII.GetString((Invoke-WebRequest "$url.sha256" -UseBasicParsing).Content)
     if ((Get-FileHash $zip).Hash -ne $sha[0]) { throw 'La descarga llegó incompleta: pega todo otra vez.' }
     Expand-Archive $zip $env:TEMP -Force
-    powershell -ExecutionPolicy Bypass -File "$($zip -replace '\.zip$')\install.ps1" -StartIn ($repos -replace '(?<=[^:])\\$')
+    powershell -ExecutionPolicy Bypass -File "$($zip -replace '\.zip$')\install.ps1"
 }
 ```
 
-Descarga la última versión, comprueba que llegó completa y la instala solo para tu usuario. Abre
-**belfry** desde el menú Inicio.
-
-**A mano:** descarga el `.zip` de la [última versión](https://github.com/EstebanAP1/belfry-releases/releases/latest).
-Clic derecho, Propiedades, marca **Desbloquear**, Aceptar. Descomprímelo, abre una terminal en esa
-carpeta y ejecuta `powershell -ExecutionPolicy Bypass -File install.ps1 -StartIn "C:\codigo"`.
+Descarga la última versión, comprueba que llegó completa y la instala igual. Windows no avisa porque
+solo revisa lo que baja un navegador, no porque así sea más seguro.
 
 ## Primeros pasos
 
@@ -64,6 +66,11 @@ carpeta y ejecuta `powershell -ExecutionPolicy Bypass -File install.ps1 -StartIn
 | Ver todo lo que hace belfry | F1 |
 
 La primera vez en una carpeta, Claude pregunta si confías en ella: respóndele en su pestaña.
+
+**Tus carpetas.** belfry empieza en tu carpeta de usuario y muestra los repos que encuentra ahí. Para decirle
+dónde están los tuyos, pulsa Ctrl+Shift+T y elige «Look for repos in another folder…». Con clic derecho en la
+terminal, Folders…, las tienes todas: la carpeta por defecto (Default folder), la de la sesión `control` y
+cada carpeta con repos.
 
 ## Conviene saber
 
@@ -88,27 +95,22 @@ La primera vez en una carpeta, Claude pregunta si confías en ella: respóndele 
 ## Si algo falla
 
 - **«Windows protegió su PC»:** elige Más información, Ejecutar de todas formas, solo con el archivo
-  que descargaste de esta página. Sale cuando el `.zip` no se desbloqueó.
+  que descargaste de esta página.
 - **«Smart App Control bloqueó esta aplicación»:** mira Antes de empezar.
 - **`claude` no se reconoce:** cierra y abre PowerShell después de instalar Claude Code; luego cierra
   belfry con Quit belfry (el icono junto al reloj) y ábrelo otra vez.
-- **Tus repos no salen en la lista:** ejecuta otra vez el instalador con su carpeta en `-StartIn`.
+- **Tus repos no salen en la lista:** clic derecho en la terminal, Folders…, y elige «Look for
+  repos in another folder…».
 
 ## Desinstalar
 
-Elige Quit belfry en el icono junto al reloj y luego, en PowerShell:
-
-```powershell
-Remove-Item -Recurse "$env:LOCALAPPDATA\Programs\belfry"
-Remove-Item "$([Environment]::GetFolderPath('Programs'))\belfry.lnk"
-Remove-Item "$([Environment]::GetFolderPath('Startup'))\belfry.lnk"
-Remove-Item -Recurse HKCU:\Software\Classes\AppUserModelId\belfry.terminal
-Remove-Item -Recurse "$env:LOCALAPPDATA\belfry"   # su configuración e historial; omítela para conservarlos
-```
-
-Claude Code y sus conversaciones quedan como estaban.
+Elige Quit belfry en el icono junto al reloj y luego Configuración de Windows, Aplicaciones,
+Aplicaciones instaladas, belfry, Desinstalar. Su configuración e historial quedan en
+`%LOCALAPPDATA%\belfry`: borra también esa carpeta si no los quieres. Claude Code y sus conversaciones
+quedan como estaban.
 
 ## Qué trae cada versión
 
-`belfry-vX.Y.Z-windows-x64.zip`, su `.sha256` y un `.sig`: una firma ECDSA P-256 del SHA-256 del zip con
-la clave de belfry, que el actualizador comprueba con la clave pública que lleva dentro.
+`belfry-setup.exe`, para instalarlo, sin firma. Para el actualizador de belfry, `belfry-vX.Y.Z-windows-x64.zip`,
+su `.sha256` y un `.sig`: una firma ECDSA P-256 del SHA-256 del zip con la clave de belfry, que el
+actualizador comprueba con la clave pública que lleva dentro.
