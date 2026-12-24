@@ -26,12 +26,18 @@ Microsoft Store's, belfry cannot see everything a session runs) and [GitHub's `g
 
 ## Install
 
-Open PowerShell, change `$HOME` to the folder that holds your repos, and paste it all:
+1. Download [belfry-setup.exe](https://github.com/EstebanAP1/belfry-releases/releases/latest/download/belfry-setup.exe)
+   and open it. If the browser holds it back, choose to keep it.
+2. Windows says "Windows protected your PC", because belfry has no publisher certificate: choose More
+   info, Run anyway.
+3. Choose Install.
+
+It installs for your user only. Open **belfry** from the Start menu.
+
+**Without that warning, from PowerShell:** open it and paste it all:
 
 ```powershell
 & {
-    $repos = "$HOME"   # for example "C:\code"
-
     $ErrorActionPreference = 'Stop'
     $r = Invoke-RestMethod https://api.github.com/repos/EstebanAP1/belfry-releases/releases/latest
     $url = ($r.assets | Where-Object name -like '*.zip').browser_download_url
@@ -40,16 +46,12 @@ Open PowerShell, change `$HOME` to the folder that holds your repos, and paste i
     $sha = -split [Text.Encoding]::ASCII.GetString((Invoke-WebRequest "$url.sha256" -UseBasicParsing).Content)
     if ((Get-FileHash $zip).Hash -ne $sha[0]) { throw 'The download is damaged: paste it again.' }
     Expand-Archive $zip $env:TEMP -Force
-    powershell -ExecutionPolicy Bypass -File "$($zip -replace '\.zip$')\install.ps1" -StartIn ($repos -replace '(?<=[^:])\\$')
+    powershell -ExecutionPolicy Bypass -File "$($zip -replace '\.zip$')\install.ps1"
 }
 ```
 
-It downloads the latest release, checks that it arrived whole and installs it for your user only.
-Open **belfry** from the Start menu.
-
-**By hand:** download the `.zip` from the [latest release](https://github.com/EstebanAP1/belfry-releases/releases/latest).
-Right-click it, Properties, tick **Unblock**, OK. Unzip it, open a terminal in that folder and run
-`powershell -ExecutionPolicy Bypass -File install.ps1 -StartIn "C:\code"`.
+It downloads the latest release, checks that it arrived whole and installs the same. Windows does not
+warn because it only checks what a browser downloads, not because this way is safer.
 
 ## First steps
 
@@ -64,6 +66,10 @@ Right-click it, Properties, tick **Unblock**, OK. Unzip it, open a terminal in t
 | See everything belfry does | F1 |
 
 The first time in a folder, Claude asks whether you trust it: answer in its tab.
+
+**Your folders.** belfry starts in your user folder and lists the repos it finds there. To say where yours
+are, press Ctrl+Shift+T and choose "Look for repos in another folder…". Right-click the terminal, Folders…,
+has all of them: the default folder, the one the `control` session opens in, and every folder with repos.
 
 ## Good to know
 
@@ -87,27 +93,21 @@ The first time in a folder, Claude asks whether you trust it: answer in its tab.
 ## If something fails
 
 - **"Windows protected your PC":** choose More info, Run anyway, only for the file you downloaded from
-  this page. It shows when the `.zip` was not unblocked.
+  this page.
 - **"Smart App Control blocked this app":** see Before you start.
 - **`claude` is not recognized:** close and open PowerShell after installing Claude Code, then quit
   belfry (the icon by the clock) and open it again.
-- **Your repos are not in the list:** run the installer again with their folder in `-StartIn`.
+- **Your repos are not in the list:** right-click the terminal, Folders…, and choose "Look for
+  repos in another folder…".
 
 ## Uninstall
 
-Choose Quit belfry in the icon by the clock, then in PowerShell:
-
-```powershell
-Remove-Item -Recurse "$env:LOCALAPPDATA\Programs\belfry"
-Remove-Item "$([Environment]::GetFolderPath('Programs'))\belfry.lnk"
-Remove-Item "$([Environment]::GetFolderPath('Startup'))\belfry.lnk"
-Remove-Item -Recurse HKCU:\Software\Classes\AppUserModelId\belfry.terminal
-Remove-Item -Recurse "$env:LOCALAPPDATA\belfry"   # its settings and history; skip it to keep them
-```
-
-Claude Code and its conversations stay as they are.
+Choose Quit belfry in the icon by the clock, then Windows Settings, Apps, Installed apps, belfry,
+Uninstall. Its settings and history stay in `%LOCALAPPDATA%\belfry`: delete that folder too if you do
+not want them. Claude Code and its conversations stay as they are.
 
 ## What a release has
 
-`belfry-vX.Y.Z-windows-x64.zip`, its `.sha256`, and a `.sig`: an ECDSA P-256 signature of the zip's
-SHA-256 by belfry's release key, which belfry's updater checks against the public key built into it.
+`belfry-setup.exe`, to install it, with no signature. For belfry's updater, `belfry-vX.Y.Z-windows-x64.zip`, its `.sha256`,
+and a `.sig`: an ECDSA P-256 signature of the zip's SHA-256 by belfry's release key, which the updater
+checks against the public key built into it.
