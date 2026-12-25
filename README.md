@@ -61,6 +61,8 @@ warn because it only checks what a browser downloads, not because this way is sa
 | Find a session, a repo or an action | Ctrl+Shift+P |
 | Go to the next session that waits for you | Ctrl+Shift+J |
 | See what a session changed in its repo | Ctrl+Shift+G |
+| Find a file of the repo, see it and edit it | Ctrl+Shift+E |
+| Open a file a session names, at its line | Ctrl+click its path |
 | See what it runs, its context and cost | Ctrl+Shift+O |
 | Put two sessions side by side | Ctrl+Shift+D |
 | Change the settings | Ctrl+, |
