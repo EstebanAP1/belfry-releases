@@ -63,34 +63,34 @@ solo revisa lo que baja un navegador, no porque así sea más seguro.
 | Ver qué cambió una sesión en su repo | Ctrl+Shift+G |
 | Ver qué tiene corriendo, su contexto y su costo | Ctrl+Shift+O |
 | Poner dos sesiones lado a lado | Ctrl+Shift+D |
+| Cambiar los ajustes | Ctrl+, |
 | Ver todo lo que hace belfry | F1 |
 
 La primera vez en una carpeta, Claude pregunta si confías en ella: respóndele en su pestaña.
 
 **Tus carpetas.** belfry empieza en tu carpeta de usuario y muestra los repos que encuentra ahí. Para decirle
-dónde están los tuyos, pulsa Ctrl+Shift+T y elige «Look for repos in another folder…». Con clic derecho en la
-terminal, Folders…, las tienes todas: la carpeta por defecto (Default folder), la de la sesión `control` y
-cada carpeta con repos.
+dónde están los tuyos, pulsa Ctrl+Shift+T y elige «Look for repos in another folder…». En los ajustes
+(Ctrl+,), Folders, están todas: dónde empiezan las pestañas nuevas, dónde se abre la sesión `control` y cada
+carpeta con repos.
 
 ## Conviene saber
 
-- **Se abre al iniciar sesión en Windows.** Para evitarlo: Configuración de Windows, Aplicaciones,
-  Inicio, belfry.
+- **Se abre al iniciar sesión en Windows.** Para evitarlo: Ctrl+, , Open Windows Settings, belfry.
 - **Cerrar la ventana no termina tus sesiones.** Siguen corriendo, y el icono junto al reloj trae la
   ventana de vuelta. Para terminarlas, elige Quit belfry en el menú de ese icono.
 - **Tus sesiones de Claude se pueden usar desde el celular.** belfry inicia cada una con
   [Remote Control](https://code.claude.com/docs/en/remote-control), de Claude Code, y abre una llamada
-  `control` en cada arranque. Aparecen en tu app de Claude: quien entre a tu cuenta de Claude puede
+  `control` en cada arranque, salvo que ya haya una abierta en su carpeta. Aparecen en tu app de Claude: quien entre a tu cuenta de Claude puede
   ejecutar comandos en este equipo desde ellas, y lo que se dice en ellas pasa por Anthropic. Para
-  apagarlo, pulsa Ctrl+Shift+P, elige Open the settings file, pon `"remote_control": false` y
-  guarda; luego elige Quit belfry en el icono junto al reloj y ábrelo otra vez (cerrar la ventana no
-  basta). Claude Code tiene su propio ajuste para esto, y belfry no lo cambia.
+  apagarlo, abre los ajustes (Ctrl+,), Claude, y apaga Remote Control: las sesiones que abras desde entonces no
+  lo tienen, y las abiertas lo conservan hasta que las cierres. Claude Code tiene su propio ajuste para
+  esto, y belfry no lo cambia.
 - **Se actualiza solo.** Cuando hay una versión nueva aparece un botón al pie de la barra lateral; solo
   se instala si está firmada con la clave de belfry. Avisa antes de reiniciar una sesión.
 - **Telemetría anónima.** Dónde falló, qué funciones se usan y la versión de Windows, con un número al
   azar para esta instalación, van a Sentry (un servicio de reporte de errores); nunca lo que escribes o
   ves, rutas, títulos ni nombres de repos. El primer arranque lo dice y deja apagarla, y
-  Ctrl+Shift+P, Turn off anonymous telemetry, también.
+  Ctrl+, , Privacy and about, también.
 
 ## Si algo falla
 
@@ -99,8 +99,7 @@ cada carpeta con repos.
 - **«Smart App Control bloqueó esta aplicación»:** mira Antes de empezar.
 - **`claude` no se reconoce:** cierra y abre PowerShell después de instalar Claude Code; luego cierra
   belfry con Quit belfry (el icono junto al reloj) y ábrelo otra vez.
-- **Tus repos no salen en la lista:** clic derecho en la terminal, Folders…, y elige «Look for
-  repos in another folder…».
+- **Tus repos no salen en la lista:** abre los ajustes (Ctrl+,), Folders, y elige «Add a folder…».
 
 ## Desinstalar
 
