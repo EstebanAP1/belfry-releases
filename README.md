@@ -63,32 +63,33 @@ warn because it only checks what a browser downloads, not because this way is sa
 | See what a session changed in its repo | Ctrl+Shift+G |
 | See what it runs, its context and cost | Ctrl+Shift+O |
 | Put two sessions side by side | Ctrl+Shift+D |
+| Change the settings | Ctrl+, |
 | See everything belfry does | F1 |
 
 The first time in a folder, Claude asks whether you trust it: answer in its tab.
 
 **Your folders.** belfry starts in your user folder and lists the repos it finds there. To say where yours
-are, press Ctrl+Shift+T and choose "Look for repos in another folder…". Right-click the terminal, Folders…,
-has all of them: the default folder, the one the `control` session opens in, and every folder with repos.
+are, press Ctrl+Shift+T and choose "Look for repos in another folder…". Settings (Ctrl+,), Folders has all of
+them: where new tabs start, where the `control` session opens, and every folder with repos.
 
 ## Good to know
 
-- **It opens when you sign in to Windows.** To stop that: Windows Settings, Apps, Startup, belfry.
+- **It opens when you sign in to Windows.** To stop that: Ctrl+, , Open Windows Settings, belfry.
 - **Closing the window does not end your sessions.** They go on, and the icon by the clock brings
   the window back. To end them, choose Quit belfry in that icon's menu.
 - **Your Claude sessions can be used from your phone.** belfry starts each one with Claude Code's
   [Remote Control](https://code.claude.com/docs/en/remote-control), and opens one called `control` at
-  every start. They appear in your Claude app: whoever gets into your Claude account can run commands
-  on this PC through them, and what is said in them passes through Anthropic. To turn it off, press
-  Ctrl+Shift+P, choose Open the settings file, put `"remote_control": false` and save; then choose
-  Quit belfry in the icon by the clock and open it again (closing the window is not enough). Claude
-  Code has a setting of its own for it, which belfry does not change.
+  every start, unless one is already open in its folder. They appear in your Claude app: whoever gets
+  into your Claude account can run commands on this PC through them, and what is said in them passes
+  through Anthropic. To turn it off, open Settings (Ctrl+,), Claude, and switch Remote Control off: the sessions you open from then on do not have
+  it, and those open keep it until you close them. Claude Code has a setting of its own for it, which
+  belfry does not change.
 - **It updates itself.** A button appears at the foot of the sidebar when there is a new release; it is
   installed only if belfry's release key signed it. It says before it restarts a session.
 - **Anonymous telemetry.** Crash locations, which features are used and the Windows build, with a random
   number for this installation, go to Sentry (an error reporting service); never what you type or see,
   paths, titles or repo names. The first start says so and lets you turn it off, and
-  Ctrl+Shift+P, Turn off anonymous telemetry, does too.
+  so does Ctrl+, , Privacy and about.
 
 ## If something fails
 
@@ -97,8 +98,7 @@ has all of them: the default folder, the one the `control` session opens in, and
 - **"Smart App Control blocked this app":** see Before you start.
 - **`claude` is not recognized:** close and open PowerShell after installing Claude Code, then quit
   belfry (the icon by the clock) and open it again.
-- **Your repos are not in the list:** right-click the terminal, Folders…, and choose "Look for
-  repos in another folder…".
+- **Your repos are not in the list:** open Settings (Ctrl+,), Folders, and choose "Add a folder…".
 
 ## Uninstall
 
