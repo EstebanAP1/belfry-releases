@@ -61,6 +61,8 @@ solo revisa lo que baja un navegador, no porque así sea más seguro.
 | Buscar una sesión, un repo o una acción | Ctrl+Shift+P |
 | Ir a la siguiente sesión que te espera | Ctrl+Shift+J |
 | Ver qué cambió una sesión en su repo | Ctrl+Shift+G |
+| Buscar un archivo del repo, verlo y editarlo | Ctrl+Shift+E |
+| Abrir un archivo que nombra una sesión, en su línea | Ctrl+clic en su ruta |
 | Ver qué tiene corriendo, su contexto y su costo | Ctrl+Shift+O |
 | Poner dos sesiones lado a lado | Ctrl+Shift+D |
 | Cambiar los ajustes | Ctrl+, |
