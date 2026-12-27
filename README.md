@@ -58,6 +58,7 @@ warn because it only checks what a browser downloads, not because this way is sa
 | To | Press |
 |---|---|
 | Open a session in one of your repos | Ctrl+Shift+T |
+| The same with a branch and files of its own (a git worktree) | Alt+Enter there |
 | Find a session, a repo or an action | Ctrl+Shift+P |
 | Go to the next session that waits for you | Ctrl+Shift+J |
 | See what a session changed in its repo | Ctrl+Shift+G |
@@ -83,9 +84,14 @@ them: where new tabs start, where the `control` session opens, and every folder 
   [Remote Control](https://code.claude.com/docs/en/remote-control), and opens one called `control` at
   every start, unless one is already open in its folder. They appear in your Claude app: whoever gets
   into your Claude account can run commands on this PC through them, and what is said in them passes
-  through Anthropic. To turn it off, open Settings (Ctrl+,), Claude, and switch Remote Control off: the sessions you open from then on do not have
+  through Anthropic. To turn it off, open Settings (Ctrl+,), Claude, and switch Remote Control off (one switch per account): the sessions you open from then on do not have
   it, and those open keep it until you close them. Claude Code has a setting of its own for it, which
   belfry does not change.
+- **You can use more than one Claude account.** Settings (Ctrl+,), Claude, "Add an account…": give it a name and
+  sign in in the browser (with the other account: sign out of the first there, or use a private window). Then the arrow
+  beside New session opens Claude with either. Each has its own limits and its own Remote Control switch, off until you
+  turn it on. Taking one off the list leaves its folder, `.claude-<name>` in your user folder, with its sign-in: delete it
+  if you do not want them.
 - **It updates itself.** A button appears at the foot of the sidebar when there is a new release; it is
   installed only if belfry's release key signed it. It says before it restarts a session.
 - **Anonymous telemetry.** Crash locations, which features are used and the Windows build, with a random
