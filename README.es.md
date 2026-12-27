@@ -58,6 +58,7 @@ solo revisa lo que baja un navegador, no porque así sea más seguro.
 | Para | Teclas |
 |---|---|
 | Abrir una sesión en uno de tus repos | Ctrl+Shift+T |
+| Lo mismo, con su propia rama y archivos (un worktree de git) | Alt+Enter ahí |
 | Buscar una sesión, un repo o una acción | Ctrl+Shift+P |
 | Ir a la siguiente sesión que te espera | Ctrl+Shift+J |
 | Ver qué cambió una sesión en su repo | Ctrl+Shift+G |
@@ -84,9 +85,14 @@ carpeta con repos.
   [Remote Control](https://code.claude.com/docs/en/remote-control), de Claude Code, y abre una llamada
   `control` en cada arranque, salvo que ya haya una abierta en su carpeta. Aparecen en tu app de Claude: quien entre a tu cuenta de Claude puede
   ejecutar comandos en este equipo desde ellas, y lo que se dice en ellas pasa por Anthropic. Para
-  apagarlo, abre los ajustes (Ctrl+,), Claude, y apaga Remote Control: las sesiones que abras desde entonces no
+  apagarlo, abre los ajustes (Ctrl+,), Claude, y apaga Remote Control (un interruptor por cuenta): las sesiones que abras desde entonces no
   lo tienen, y las abiertas lo conservan hasta que las cierres. Claude Code tiene su propio ajuste para
   esto, y belfry no lo cambia.
+- **Puedes usar más de una cuenta de Claude.** Ajustes (Ctrl+,), Claude, "Add an account…": ponle un nombre e inicia
+  sesión en el navegador (con la otra cuenta: cierra allí la primera, o usa una ventana privada). Desde entonces, la
+  flecha junto a New session abre Claude con cualquiera de las dos. Cada una tiene sus límites y su propio interruptor
+  de Remote Control, apagado hasta que lo enciendas. Al quitar una de la lista se queda su carpeta, `.claude-<nombre>`
+  en tu carpeta de usuario, con su sesión iniciada: bórrala si no la quieres.
 - **Se actualiza solo.** Cuando hay una versión nueva aparece un botón al pie de la barra lateral; solo
   se instala si está firmada con la clave de belfry. Avisa antes de reiniciar una sesión.
 - **Telemetría anónima.** Dónde falló, qué funciones se usan y la versión de Windows, con un número al
